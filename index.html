@@ -9,15 +9,22 @@
 *{box-sizing:border-box}body{margin:0;background:#151827;color:#ffda75;display:grid;place-items:center;height:100dvh;overflow:hidden;font:bold 18px monospace}
 canvas{width:min(100vw,177.77778dvh);aspect-ratio:16/9;image-rendering:pixelated;outline:0;touch-action:none}
 #rotate{display:none;position:fixed;inset:0;background:#151827;place-items:center;text-align:center;line-height:1.8;z-index:2}
-@media (orientation:portrait) and (pointer:coarse){#rotate{display:grid}}
+#rotate.on{display:grid}#rotate button{font:bold 18px monospace;margin:8px;padding:10px 18px;border:0;border-radius:6px;background:#ffb631;color:#151827}#rotate button+button{background:#3a3f5c;color:#ffda75}
 #loading{position:absolute;text-align:center;line-height:2}progress{display:block;width:225px;accent-color:#ffb631}
 </style></head>
 <body>
 <canvas id="game" width="1152" height="648" tabindex="0" aria-label="새벽인력 노가다 시뮬레이션"></canvas>
-<div id="rotate">휴대폰을 가로로 돌려 주세요<br>⟲</div>
+<div id="rotate"><div>휴대폰을 가로로 돌려 주세요 ⟲<br><button id="land">가로 전체화면으로</button><br><button id="skip">그냥 할게요</button></div></div>
 <div id="loading">새벽인력 · 출근 준비 중<progress max="1" value="0"></progress></div>
 <script src="Build/WebGL.loader.js"></script>
 <script>
+// Some in-app browsers never report landscape: the notice can always be closed.
+const rot=document.querySelector('#rotate'),touch=matchMedia('(pointer:coarse)');let skipped=false;
+function checkRot(){rot.classList.toggle('on',!skipped&&touch.matches&&innerHeight>innerWidth)}
+addEventListener('resize',checkRot);addEventListener('orientationchange',()=>setTimeout(checkRot,300));checkRot();
+document.querySelector('#skip').onclick=()=>{skipped=true;checkRot()};
+document.querySelector('#land').onclick=async()=>{skipped=true;checkRot();
+try{await document.documentElement.requestFullscreen();await screen.orientation.lock('landscape')}catch(e){}};
 const canvas=document.querySelector('canvas'), box=document.querySelector('#loading');
 createUnityInstance(canvas,{
 dataUrl:"Build/WebGL.data",
