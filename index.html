@@ -16,7 +16,7 @@ canvas{width:min(100vw,177.77778dvh);aspect-ratio:16/9;image-rendering:pixelated
 <canvas id="game" width="1152" height="648" tabindex="0" aria-label="새벽인력 노가다 시뮬레이션"></canvas>
 <div id="rotate"><div>휴대폰을 가로로 돌려 주세요 ⟲<br><button id="land">가로 전체화면으로</button><br><button id="skip">그냥 할게요</button></div></div>
 <div id="loading">새벽인력 · 출근 준비 중<progress max="1" value="0"></progress></div>
-<script src="Build/WebGL.loader.js?v=1797583152"></script>
+<script src="Build/WebGL.loader.js?v=1797583371"></script>
 <script>
 // Some in-app browsers never report landscape: the notice can always be closed.
 const rot=document.querySelector('#rotate'),touch=matchMedia('(pointer:coarse)');let skipped=false;
@@ -27,9 +27,9 @@ document.querySelector('#land').onclick=async()=>{skipped=true;checkRot();
 try{await document.documentElement.requestFullscreen();await screen.orientation.lock('landscape')}catch(e){}};
 const canvas=document.querySelector('canvas'), box=document.querySelector('#loading');
 createUnityInstance(canvas,{
-dataUrl:"Build/WebGL.data?v=1797583152",
-frameworkUrl:"Build/WebGL.framework.js?v=1797583152",
-codeUrl:"Build/WebGL.wasm?v=1797583152",
+dataUrl:"Build/WebGL.data?v=1797583371",
+frameworkUrl:"Build/WebGL.framework.js?v=1797583371",
+codeUrl:"Build/WebGL.wasm?v=1797583371",
 streamingAssetsUrl:"StreamingAssets",companyName:"Dawn",productName:"Nogada",productVersion:"1.0",
 matchWebGLToCanvasSize:false
 },p=>box.lastElementChild.value=p).then(()=>{box.remove();canvas.focus()})
