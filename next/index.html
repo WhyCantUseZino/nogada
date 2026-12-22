@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>새벽건설 · 1단계 시험판</title>
+<title>새벽건설</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23263048'/%3E%3Crect x='9' y='8' width='14' height='20' fill='%23b4523c'/%3E%3Crect x='12' y='11' width='3' height='3' fill='%238cc4e4'/%3E%3Crect x='17' y='11' width='3' height='3' fill='%238cc4e4'/%3E%3Crect x='12' y='17' width='3' height='3' fill='%238cc4e4'/%3E%3Crect x='17' y='17' width='3' height='3' fill='%238cc4e4'/%3E%3Crect x='6' y='4' width='20' height='3' fill='%23ffc13a'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#151827;color:#ffda75;display:grid;place-items:center;height:100dvh;overflow:hidden;font:bold 18px monospace}
@@ -11,15 +11,15 @@ canvas{height:min(100dvh,177.77778vw);aspect-ratio:9/16;image-rendering:pixelate
 #loading{position:absolute;text-align:center;line-height:2}progress{display:block;width:225px;accent-color:#ffb631}
 </style></head>
 <body>
-<canvas id="game" width="648" height="1152" tabindex="0" aria-label="새벽건설 1단계 시험판"></canvas>
+<canvas id="game" width="648" height="1152" tabindex="0" aria-label="새벽건설"></canvas>
 <div id="loading">새벽건설 · 현장 준비 중<progress max="1" value="0"></progress></div>
-<script src="Build/WebGLNext.loader.js?v=1797925974"></script>
+<script src="Build/WebGLNext.loader.js?v=1797926938"></script>
 <script>
 const canvas=document.querySelector('canvas'), box=document.querySelector('#loading');
 createUnityInstance(canvas,{
-dataUrl:"Build/WebGLNext.data?v=1797925974",
-frameworkUrl:"Build/WebGLNext.framework.js?v=1797925974",
-codeUrl:"Build/WebGLNext.wasm?v=1797925974",
+dataUrl:"Build/WebGLNext.data?v=1797926938",
+frameworkUrl:"Build/WebGLNext.framework.js?v=1797926938",
+codeUrl:"Build/WebGLNext.wasm?v=1797926938",
 streamingAssetsUrl:"StreamingAssets",companyName:"Dawn",productName:"NogadaNext",productVersion:"0.1",
 matchWebGLToCanvasSize:false
 },p=>box.lastElementChild.value=p).then(()=>{box.remove();canvas.focus()})
