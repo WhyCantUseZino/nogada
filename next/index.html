@@ -13,13 +13,13 @@ canvas{height:min(100dvh,177.77778vw);aspect-ratio:9/16;image-rendering:pixelate
 <body>
 <canvas id="game" width="648" height="1152" tabindex="0" aria-label="새벽건설 1단계 시험판"></canvas>
 <div id="loading">새벽건설 · 현장 준비 중<progress max="1" value="0"></progress></div>
-<script src="Build/WebGLNext.loader.js?v=1797925379"></script>
+<script src="Build/WebGLNext.loader.js?v=1797925974"></script>
 <script>
 const canvas=document.querySelector('canvas'), box=document.querySelector('#loading');
 createUnityInstance(canvas,{
-dataUrl:"Build/WebGLNext.data?v=1797925379",
-frameworkUrl:"Build/WebGLNext.framework.js?v=1797925379",
-codeUrl:"Build/WebGLNext.wasm?v=1797925379",
+dataUrl:"Build/WebGLNext.data?v=1797925974",
+frameworkUrl:"Build/WebGLNext.framework.js?v=1797925974",
+codeUrl:"Build/WebGLNext.wasm?v=1797925974",
 streamingAssetsUrl:"StreamingAssets",companyName:"Dawn",productName:"NogadaNext",productVersion:"0.1",
 matchWebGLToCanvasSize:false
 },p=>box.lastElementChild.value=p).then(()=>{box.remove();canvas.focus()})
